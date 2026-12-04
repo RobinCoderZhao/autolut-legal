@@ -1,5 +1,9 @@
 (function () {
   const supported = ["en", "zh-Hans"];
+  const title = document.querySelector("title");
+  const description = document.querySelector('meta[name="description"]');
+  const englishTitle = document.title;
+  const englishDescription = description.content;
 
   function normalizedLanguage(value) {
     if (!value) return null;
@@ -17,7 +21,11 @@
 
   function applyLanguage(language, updateURL) {
     const resolved = supported.includes(language) ? language : "en";
+    const isChinese = resolved === "zh-Hans";
     document.documentElement.lang = resolved;
+    document.title = isChinese && title.dataset.zhHans ? title.dataset.zhHans : englishTitle;
+    description.content = isChinese && description.dataset.zhHans ? description.dataset.zhHans : englishDescription;
+    document.querySelector(".language-switcher").setAttribute("aria-label", isChinese ? "语言" : "Language");
 
     document.querySelectorAll("[data-language]").forEach((section) => {
       section.hidden = section.dataset.language !== resolved;

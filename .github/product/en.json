@@ -26,7 +26,7 @@
   "steps": [
     ["Import the shoot", "Select clips from Photos or Files. Check the camera and Log profile, then preview the technical restoration."],
     ["Grade the batch", "Adjust exposure, white balance or curves on one clip. Apply the shared adjustments to the rest of the shoot."],
-    ["Find it under the shoot date", "Export your chosen clips to Photos. When the source contains a capture date and your export settings preserve it, the finished video keeps that date."]
+    ["Export to Photos", "You can keep the original capture date if the clip includes one. Starting with HUEO 1.1.9, 10-bit HEVC exports more closely match the grading preview in brightness and color. Sharpening also keeps brightness steadier in areas of uniform color."]
   ],
   "readGuide": "Read the Luna Ultra I-Log guide",
   "phoneAlt": "HUEO on iPhone showing a video preview and its I-Log / Rec.2020 restoration profile",

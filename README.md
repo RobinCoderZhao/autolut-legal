@@ -11,7 +11,8 @@ Static English and Simplified Chinese pages for **HUEO (原画光年)** on GitHu
 - `en/guide/luna-i-log/` and `zh/guide/luna-i-log/` — camera-specific getting-started guides
 
 The support and legal pages select a language from `?lang=en` or
-`?lang=zh-Hans`, then fall back to the browser language.
+`?lang=zh-Hans`, then fall back to the browser language. The page title,
+description and header follow the same selection as the content.
 
 Product and guide pages use separate, directly linkable language URLs. Regenerate their static HTML
 and the sitemap with `python3 .github/scripts/build-product.py` after editing the localized copy
@@ -73,6 +74,9 @@ the site, while pushing `main` triggers the existing Pages workflow.
 
 ## Current content baseline
 
+The 10-bit HEVC preview and export comparison on the product and support pages was checked
+against HUEO **1.1.9 (build 12)**, source commit `27599ded18350384182e1232b0f828475c157067`.
+
 The Pocket compatibility table, manual profile search and recent choices were checked against
 AutoLUT/HUEO **1.1.8 (build 11)**, source commit `63a23896678ff8058dae36777622350312c20187`.
 The product and support copy identifies the version that introduces these features. The App Album
@@ -92,7 +96,5 @@ Implementation evidence in the AutoLUT repository:
 - `assets/site.js`, `assets/product/product.js`, `.github/scripts/build-product.py` and the Pages workflow in this repository document language selection, shared App Store campaign codes and website hosting.
 
 Module paths above are relative to `Packages/AutoLUTKit/Sources/`; `Apps/Shared/` paths are
-relative to the application repository root. Product/permission behavior
-must be checked against code rather than copied from an older policy. This update changes
-feature and data-handling descriptions; existing prices, allowance, subscription, refund,
-and liability terms are unchanged.
+relative to the application repository root. Verify product behavior and permissions against
+the application source when reviewing these documents.
