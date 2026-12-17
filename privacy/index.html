@@ -25,7 +25,7 @@
 
   <main>
     <article class="language-content" data-language="en">
-      <p class="meta"><strong>Last updated:</strong> November 26, 2026 · <strong>Effective date:</strong> when this revision is published.</p>
+      <p class="meta"><strong>Last updated:</strong> December 17, 2026 · <strong>Effective date:</strong> when this revision is published.</p>
 
       <h2>1. Introduction</h2>
       <p>HUEO (the “App,” Chinese name “原画光年”) is an iOS, iPadOS, and macOS application developed by Robin (“we,” “us,” or “our”). It provides Log-video restoration and color processing, video-to-Live-Photo creation, and import of supported external-device media into Photos. This Privacy Policy explains how information is processed when you use the App or visit its website.</p>
@@ -37,7 +37,7 @@
         <thead><tr><th>Information</th><th>Purpose</th><th>Storage</th></tr></thead>
         <tbody>
           <tr><td>Videos and audio you select</td><td>Import, compatibility inspection, preview, Log restoration, color processing, export, and video-to-Live-Photo creation</td><td>Managed working copies, temporary render files, and user-chosen exports</td></tr>
-          <tr><td>Media metadata</td><td>Read the camera model, recording mode and color tags in a clip to match its Log profile. Interpret timing, orientation and audio, and read available capture time and embedded location for supported imports and outputs.</td><td>Local workspace and recovery records where needed</td></tr>
+          <tr><td>Media metadata</td><td>Read the camera model, recording mode and color tags in a clip. Compare them with the decoded video on your device to identify a compatible Log profile or ask you to confirm it. Interpret timing, orientation and audio, and read available capture time and embedded location for supported imports and outputs.</td><td>Local workspace and recovery records where needed</td></tr>
           <tr><td>External-device photos, videos, Live Photo resources, and thumbnails</td><td>Browse the directory you authorize, preview supported items, and import the items you choose into Photos</td><td>Source files remain on the device; thumbnails and preparation copies are cached locally</td></tr>
           <tr><td>External-device access and import records</td><td>Restore authorized access, identify previously imported items, and recover interrupted imports</td><td>Local access bookmarks, device/content fingerprints, and import-recovery records</td></tr>
           <tr><td>App-album and saved-media identifiers</td><td>Find or create the app album and add newly saved media to it</td><td>For album organization, one album identifier in local App settings and a bounded in-memory queue of saved-media identifiers</td></tr>
@@ -45,6 +45,7 @@
           <tr><td>User LUTs, presets, and editing recipes</td><td>Apply and restore your selected looks and processing configuration</td><td>Local application storage</td></tr>
           <tr><td>Manual Log profile choices and search text</td><td>Show recently selected profiles and filter the list as you type</td><td>Local App settings store only the identifiers of your two most recent distinct manual choices for this list. Search text stays in memory and is not saved as search history.</td></tr>
           <tr><td>Workspace and recovery state</td><td>Resume the current task, recover interrupted exports, and keep local libraries consistent</td><td>Local SQLite database and Application Support files</td></tr>
+          <tr><td>Export settings and destinations</td><td>Apply the chosen format, resolution and location settings, remember the destination and check interrupted saves</td><td>Local preferences, folder access bookmarks and export records. See sections 3 and 4.</td></tr>
           <tr><td>Export allowance events</td><td>Maintain the 30-successful-export free allowance and reconcile it across your Apple devices when the system permits</td><td>Apple Keychain, with limited records described below</td></tr>
           <tr><td>StoreKit purchase evidence</td><td>Display products, purchase or restore Pro, and determine subscription or Lifetime Pro access</td><td>Verified StoreKit state and minimal local purchase-recovery state</td></tr>
         </tbody>
@@ -61,6 +62,7 @@
       <p>The organizer looks up the cached album or the two app-name album titles and the identifiers of the newly saved items. It does not scan other media files or automatically add past saves, editor source media, or files-only exports. Album names and album or saved-media identifiers are not sent to us or included in App diagnostic packages. Apple's own Photos and iCloud services remain subject to your system settings.</p>
       <h3>Files</h3>
       <p>You may select videos and LUTs through Apple's system Files picker. The App accesses the selected items within the access granted by the operating system.</p>
+      <p>When you choose a folder for video exports, the App uses the access granted by the system to check that it can write there, save your file and verify delivery. If you choose a folder in iCloud Drive or another file service, that provider may sync the file according to your settings. See <a href="https://developer.apple.com/documentation/uikit/providing-access-to-directories">Apple’s guide to folder access</a>.</p>
       <h3>External devices and capture metadata</h3>
       <p>For Import to Photos, you authorize a device or directory through the system directory picker. The App searches for supported photos, videos, and Live Photo resources within that directory and its permitted subdirectories. It does not search outside that scope or modify, move, rename, or delete the source files. Only the items you select and start importing are added to Photos.</p>
       <p>Available capture time, embedded location, and other media metadata may be read locally and retained in supported imported or generated media. This reads existing media metadata; the App does not request the device's current location or record GPS tracks. It cannot reconstruct information missing from the source. Review media metadata before sharing an output that may contain capture time or location.</p>
@@ -70,7 +72,9 @@
         <li><strong>Working copies:</strong> imported media is copied into App-managed storage so the selected source can remain unchanged. Working copies may remain while the current task is active or recoverable.</li>
         <li><strong>Temporary files:</strong> previews, candidate renders, and delivery files are stored temporarily and removed after success, failure, cancellation, or recovery cleanup, subject to normal operating-system behavior.</li>
         <li><strong>Presets and LUTs:</strong> user-created presets and imported LUTs remain until you delete them or remove the App's local data.</li>
-        <li><strong>Workspace data:</strong> completing or replacing a session removes related managed work files when they are no longer needed. Uninstalling the App removes its local container, subject to Apple's platform behavior.</li>
+        <li>The App keeps the current session locally so you can resume editing. In HUEO 1.2.0 on iPhone, tapping <strong>Done</strong> returns you to the home screen and keeps the session. Clearing or replacing the session lets the App remove working files it no longer needs. Uninstalling the App removes its local container, subject to Apple’s platform behavior.</li>
+        <li>The App can store the folder name, a local identifier and a system access bookmark so it can reopen a confirmed export folder. These records can persist across sessions. In 1.2.0, a new bookmark stays in memory while you choose a destination. Cancelling the export sheet discards it and leaves the previously saved folder unchanged.</li>
+        <li>To check an interrupted export, local records may include clip and output names, the edit settings, a Photos item identifier or a destination folder identifier. For file exports, the App may also keep the file size and a SHA-256 checksum to verify the saved file. These records are separate from the Keychain events in section 5.</li>
         <li><strong>External-device import:</strong> authorization bookmarks, local import fingerprints, and recovery records remain in App storage to support reconnection and interrupted imports. Thumbnail disk caching has a 200 MiB limit. Temporary import copies, extracted Live Photo resources, and preview clips are cleaned up after completion, failure, cancellation, or a later launch.</li>
         <li><strong>App album:</strong> one device-local album identifier is cached in App settings to support reuse, including after you rename the album. This cache is not stored in Keychain, a shared App group, or an App-managed iCloud settings store. Pending organization uses only a bounded in-memory queue; it is not kept as a durable list for automatic backfilling after the App quits. Existing import/export recovery records keep their own identifiers where needed. Reinstalling the App or losing this cache can make a renamed album unrecognizable, so another app album may be created. Album creation on multiple devices and Apple's synchronization may also result in more than one app album; the App does not merge or delete albums.</li>
         <li><strong>Saved results:</strong> delivered videos, photos, and Live Photos remain in Photos or your chosen destination until you delete them. If iCloud Photos is enabled, Apple may synchronize items saved to Photos under your system settings.</li>
@@ -109,6 +113,7 @@
       <h2>9. Your controls</h2>
       <ul>
         <li>You choose which videos, files, LUTs, and external-device directories the App may access, and control the Photos access available to its video picker.</li>
+        <li>For graded video, check <strong>Preserve Location Metadata</strong> before exporting or saving a copy. The initial setting filters out recognized location tags. If you enable it, the output may include the original location. On iPhone in 1.2.0, <strong>Use as Default for New Clips</strong> also applies your choices to future imports. On iPad and Mac, changes in the main Export Settings apply to the entire batch and future sessions. Check the file before sharing.</li>
         <li>You can change Photos permission in system Settings, although original-quality import may stop working without the required access.</li>
         <li>You can review album-organization permission and the recent status in Settings &gt; App Album. You can rename or remove albums and manage their items in Photos. Removing an app album does not disable organization: a later eligible save may create it again. Removing the App does not remove albums or media already saved to Photos.</li>
         <li>You can remove current tasks, presets, LUTs, and exported files using available App or system controls.</li>
@@ -132,7 +137,7 @@
     </article>
 
     <article class="language-content" data-language="zh-Hans" hidden>
-      <p class="meta"><strong>最后更新：</strong>2026 年 11 月 26 日 · <strong>生效日期：</strong>本次修订公开发布之日。</p>
+      <p class="meta"><strong>最后更新：</strong>2026 年 12 月 17 日 · <strong>生效日期：</strong>本次修订公开发布之日。</p>
 
       <h2>1. 简介</h2>
       <p>原画光年（英文名 HUEO，以下简称“本应用”）是由 Robin（以下简称“我们”）开发的 iOS、iPadOS 与 macOS 应用，提供 Log 视频还原和色彩处理、视频转 Live Photo，以及将受支持的外接设备媒体导入系统相册等功能。本隐私政策说明您使用本应用或访问官网时，相关信息会如何被处理。</p>
@@ -144,7 +149,7 @@
         <thead><tr><th>信息</th><th>用途</th><th>存储方式</th></tr></thead>
         <tbody>
           <tr><td>您选择的视频与音频</td><td>导入、兼容性检查、预览、Log 还原、色彩处理、导出和视频转 Live Photo</td><td>受管理的工作副本、临时渲染文件和您选择保存的导出文件</td></tr>
-          <tr><td>媒体元数据</td><td>读取视频中已有的相机型号、录制模式和色彩标签以匹配 Log 还原方案。解析时间、方向和音频信息，并在支持的导入和输出流程中读取已有的拍摄时间和内嵌位置。</td><td>必要时保存在本地工作区与恢复记录中</td></tr>
+          <tr><td>媒体元数据</td><td>在设备上读取原片中的相机型号、录制模式和色彩标签，结合视频解码结果匹配 Log 还原方案，或提示您确认。解析时间、方向和音频信息，并在支持的导入和输出流程中读取已有的拍摄时间和内嵌位置。</td><td>必要时保存在本地工作区与恢复记录中</td></tr>
           <tr><td>外接设备照片、视频、Live Photo 资源与缩略图</td><td>浏览您授权的目录、预览受支持的项目，并将您选择的项目导入系统相册</td><td>源文件保留在设备上；缩略图和准备副本在本地缓存</td></tr>
           <tr><td>外接设备访问与导入记录</td><td>恢复授权访问、识别本机已导入项目，以及恢复中断的导入</td><td>本地授权书签、设备及内容指纹、导入恢复记录</td></tr>
           <tr><td>App 相册与已保存媒体标识</td><td>查找或创建 App 相册，并将新保存的媒体加入其中</td><td>相册整理使用本地应用设置中的一个相册标识，以及容量受限的内存待处理媒体标识队列</td></tr>
@@ -152,6 +157,7 @@
           <tr><td>用户 LUT、预设与编辑配方</td><td>应用并恢复您选择的风格和处理配置</td><td>本地应用存储</td></tr>
           <tr><td>手动选择的 Log 方案与搜索词</td><td>显示最近手选的方案，并在输入时筛选列表</td><td>此列表仅在本机应用设置中保留最近手动应用的方案标识，最多两个不同的标识。搜索词仅在内存中用于筛选，不保存为搜索历史。</td></tr>
           <tr><td>工作区与恢复状态</td><td>恢复当前任务、中断的导出，以及保持本地资源库一致</td><td>本地 SQLite 数据库和 Application Support 文件</td></tr>
+          <tr><td>导出设置与保存位置</td><td>应用所选的编码、分辨率和位置选项，记住保存位置并核对中断的保存操作</td><td>本机偏好设置、文件夹授权书签和导出记录，详见第 3 节和第 4 节</td></tr>
           <tr><td>导出额度事件</td><td>维护 30 次成功免费导出额度，并在系统允许时在您的 Apple 设备间最终对账</td><td>Apple 钥匙串；仅包含下文说明的有限记录</td></tr>
           <tr><td>StoreKit 购买凭证</td><td>展示商品、购买或恢复 Pro，并判断订阅或永久 Pro 权益</td><td>经 StoreKit 验证的状态和最少量本地购买恢复状态</td></tr>
         </tbody>
@@ -168,6 +174,7 @@
       <p>整理只查询已缓存的相册或上述两个应用名称的相册，以及新保存项目的标识，不扫描其他媒体文件，也不会自动整理历史作品、编辑器中的原片或仅导出到文件的内容。相册名称、相册及待整理媒体标识不会发送给我们，也不进入应用诊断包。Apple 自身的照片和 iCloud 服务仍按您的系统设置运行。</p>
       <h3>文件</h3>
       <p>您可以通过 Apple 的系统文件选择器选择视频和 LUT。本应用在操作系统授予的访问范围内读取这些项目。</p>
+      <p>您为视频导出选择文件夹时，本应用会在系统授权范围内检查该文件夹能否写入、保存文件并核对保存结果。如果您选择 iCloud 云盘或其他文件服务中的文件夹，相应服务可能根据您的设置同步文件。详见 <a href="https://developer.apple.com/documentation/uikit/providing-access-to-directories">Apple 关于文件夹访问的说明</a>。</p>
       <h3>外接设备与拍摄元数据</h3>
       <p>使用“导入相册”时，您通过系统目录选择器授权设备或目录。本应用只在该目录及允许访问的子目录内查找受支持的照片、视频和 Live Photo 资源，不会搜索授权范围外的目录，也不会修改、移动、重命名或删除源文件。只有您选定并开始导入的项目才会写入系统相册。</p>
       <p>可用的拍摄时间、媒体内嵌位置及其他元数据可能在本地读取，并保留到受支持的导入或生成结果中。这是读取已有媒体元数据；本应用不会请求设备当前位置或记录 GPS 轨迹，也无法重建源文件缺失的信息。分享可能带有拍摄时间或位置的结果前，请检查其元数据。</p>
@@ -177,7 +184,9 @@
         <li><strong>工作副本：</strong>导入的媒体会复制到应用管理的存储中，使所选源文件保持不变。当前任务处于活动或可恢复状态时，工作副本可能继续保留。</li>
         <li><strong>临时文件：</strong>预览、候选渲染和交付文件会临时保存，并在成功、失败、取消或恢复清理后删除，但仍受操作系统正常行为影响。</li>
         <li><strong>预设与 LUT：</strong>用户创建的预设和导入的 LUT 会保留到您主动删除或移除本应用本地数据。</li>
-        <li><strong>工作区数据：</strong>完成或替换会话后，本应用会在不再需要时清理相关工作文件。卸载应用会按照 Apple 平台行为移除本地应用容器。</li>
+        <li>本应用在本机保留当前任务，方便您继续编辑。iPhone 版 1.2.0 中，点按<strong>「完成」</strong>会返回首页并保留任务。清除或替换任务后，应用会清理不再需要的工作文件。卸载应用会按照 Apple 平台行为移除本地应用容器。</li>
+        <li>为了再次打开已确认的导出文件夹，本应用可在本机保存文件夹名称、本地标识和系统授权书签。这些记录可跨任务保留。1.2.0 中，选择新文件夹时，书签暂存在内存中。在导出确认页取消会丢弃临时书签，原来记住的文件夹保持不变。</li>
+        <li>为核对中断的导出，本地记录可能包含片段名、输出文件名、编辑设置，以及照片项目或目标文件夹的标识。导出到文件时，还可能保存文件大小和 SHA-256 校验值，用于核对已保存的文件。这些信息与第 5 节中的钥匙串额度事件分开存储。</li>
         <li><strong>外接设备导入：</strong>授权书签、本机导入指纹和恢复记录保存在应用存储中，用于重新连接和恢复中断的导入。缩略图磁盘缓存上限为 200 MiB。导入临时副本、拆分的 Live Photo 资源和预览片段，会在完成、失败、取消或后续启动时清理。</li>
         <li><strong>App 相册：</strong>本地应用设置缓存一个本机相册标识，用于复用相册，包括您改名后的相册。该缓存不放入钥匙串、共享 App Group 或由本应用管理的 iCloud 设置存储。待整理的媒体标识只保存在容量受限的内存队列中，不作为退出后自动补齐的持久列表保存；现有导入或导出恢复记录仍按各自需要保存标识。重装应用或缓存丢失后，已经改名的相册可能无法识别，因而可能创建另一个 App 相册。多设备同时建册及 Apple 同步也可能产生多个 App 相册；本应用不会自动合并或删除相册。</li>
         <li><strong>保存结果：</strong>成功交付的视频、照片和 Live Photo 会保留在系统相册或您选择的位置，直至您删除。启用 iCloud 照片时，Apple 可能根据系统设置同步已保存到相册的项目。</li>
@@ -216,6 +225,7 @@
       <h2>9. 您的控制权</h2>
       <ul>
         <li>由您选择本应用可以访问的视频、文件、LUT 和外接设备目录，并控制视频选择页面可用的照片读取范围。</li>
+        <li>导出调色视频或另存副本前，请检查<strong>「保留位置元数据」</strong>。初始设置会过滤可识别的位置标签。开启后，成片可能包含原片中的拍摄位置。iPhone 版 1.2.0 中，若选中<strong>「新片段默认使用此设置」</strong>，之后导入的片段也会沿用这些选项。iPad 和 Mac 主面板中的导出设置会应用到整批片段和后续任务。分享前请核对成片。</li>
         <li>您可以在系统设置中更改照片权限，但缺少所需权限时，原始质量导入可能无法工作。</li>
         <li>您可以在“设置 &gt; App 相册”查看整理权限和最近状态，并在系统照片中改名、移除相册或管理其中的项目。移除 App 相册不会关闭整理功能，后续符合条件的新保存可能再次创建相册。卸载本应用不会移除已保存到系统照片的相册或媒体。</li>
         <li>您可以通过本应用或系统提供的控制删除当前任务、预设、LUT 和导出文件。</li>

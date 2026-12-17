@@ -9,7 +9,8 @@ SITE = "https://robincoderzhao.github.io/autolut-legal/"
 APP = "https://apps.apple.com/app/apple-store/id6804096727"
 GUIDE = "guide/luna-i-log/"
 FORMATS = (
-    ("Apple", "Apple Log / Apple Log 2"), ("Insta360", "I-Log"),
+    ("Apple", "Apple Log / Apple Log 2"), ("Insta360", "I-Log · Luna Ultra"),
+    ("iPhone", "Dolby Vision 8.4 (HLG) → Rec.709 SDR"),
     ("Nikon", "N-Log"), ("Sony", "S-Log3"),
     ("DJI", "D-Log / D-Log 2"),
     ("DJI Osmo Pocket 3", "D-Log M"),
@@ -103,7 +104,7 @@ def render(language, guide):
         compare_control = "移动预览分界线" if zh else "Move the preview divider"
         content = f'''<main id="content">
   <section class="hero wrap"><div class="hero-copy"><h1>{escape(c["heroTitle"][0])}<br><em>{escape(c["heroTitle"][1])}</em></h1>
-    <p class="lede">{escape(c["heroText"])}</p><div class="hero-actions">{store_button()}<a class="watch" href="#demo">{escape(c["watch"])} <span aria-hidden="true">→</span></a></div><p class="platforms">{escape(c["platforms"])}</p></div>
+    <p class="lede">{escape(c["heroText"])}</p><div class="hero-actions">{store_button()}<a class="watch" data-product-link href="{GUIDE}#camera-test">{escape(c["compareLink"])} <span aria-hidden="true">→</span></a></div><p class="platforms">{escape(c["platforms"])}</p></div>
     <figure class="hero-figure"><div class="mat"><div class="compare" data-compare>
       <img src="{media}compare-export.webp" width="1280" height="720" alt="{compare_alt}" fetchpriority="high">
       <img class="comparison-left" src="{media}compare-restore.webp" width="1280" height="720" alt="">
@@ -113,7 +114,7 @@ def render(language, guide):
     </div></div><figcaption><span>{compare_caption}</span><span class="format" data-compare-hint hidden>{'拖动分界线对照' if zh else 'Drag the divider to compare'}</span></figcaption></figure>
   </section>
   <section class="paper" id="workflow"><div class="wrap workflow">
-    <div class="workflow-copy"><h2>{escape(c["workflowHeading"])}</h2><ol class="steps">{steps}</ol>
+    <div class="workflow-copy"><p class="workflow-version">{escape(c["workflowVersion"])}</p><h2>{escape(c["workflowHeading"])}</h2><ol class="steps">{steps}</ol>
       <a data-product-link class="ink-link" href="{GUIDE}">{escape(c["readGuide"])} <span aria-hidden="true">→</span></a></div>
     <figure class="phone-figure"><img src="{media}phone-restore-{language}.webp" width="600" height="1265" loading="lazy" alt="{escape(c["phoneAlt"])}"><figcaption>{escape(c["phoneCaption"])}</figcaption></figure>
   </div></section>

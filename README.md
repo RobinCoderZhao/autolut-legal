@@ -66,13 +66,24 @@ the App before release.
 - Re-review the pages whenever analytics, accounts, cloud storage, networking, permissions, export
   quota, or purchase behavior changes.
 
-The Privacy Policy was revised on **November 26, 2026**. The Terms of Use were last revised on
-**October 2, 2026**. Revisions take effect on publication, subject to the change provisions of
+The Privacy Policy and Terms of Use were revised on **December 17, 2026**.
+Revisions take effect on publication, subject to the change provisions of
 the relevant document and applicable law.
 Commit locally first, then push when the App update is ready: a local commit does not publish
 the site, while pushing `main` triggers the existing Pages workflow.
 
 ## Current content baseline
+
+The 1.2.0 workflow and support instructions were checked against the iOS and macOS App Store
+builds **1.2.0 (16)** from commit `7b0951cb55c11b76ffbc11df227b87e858992d10`.
+Version labels distinguish the new iPhone controls from the earlier screenshots and walkthrough.
+The comparison link opens the existing Luna Ultra footage in the localized guide.
+The Dolby Vision Profile 8.4 (HLG) to Rec.709 SDR notes apply from **1.1.10 (13)**,
+commit `44ea0afafeff5add08ce79e6a26f40f9080e803d`.
+
+The December privacy revision covers export folders, preferences, local delivery checks and
+location controls. Section 5 of the terms explains the existing per-file allowance for batches
+and additional copies. The allowance and Pro purchase options are unchanged.
 
 The 10-bit HEVC preview and export comparison on the product and support pages was checked
 against HUEO **1.1.9 (build 12)**, source commit `27599ded18350384182e1232b0f828475c157067`.
@@ -84,6 +95,11 @@ baseline is source commit `28f7a2539f9df8324e01bbda0ccaf6fbbf5a0616`.
 
 Implementation evidence in the AutoLUT repository:
 
+- `MediaInspection/LunaMetadataReader.swift`, `CameraAdapterKit/BuiltInAdapters.swift` and `AutoLUTFeatures/StandardSDRInputEvidence.swift` — Luna recording information, automatic matching and checks on session recovery.
+- `AutoLUTFeatures/PhoneEditorControls.swift`, `AppEditorView.swift`, `ExportDestinationSheet.swift` and `ExportSettingsView.swift` in the same directory — selection, comparison and platform-specific export controls.
+- `PlatformClients/SecurityScopedExportDirectoryStore.swift`, `PlatformClients/UserDefaultsExportPreferencesStore.swift`, `DomainModels/ColorModels.swift` and `Apps/Shared/AppEnvironment.swift` — temporary and confirmed folder access, output preferences and file integrity checks.
+- `AutoLUTFeatures/ExportAllowanceAuthorizer.swift`, `AutoLUTFeatures/ExportReviewResolutionCoordinator.swift` and `CommerceKit/ExportAllowanceLedger.swift` — individual file reservations, saved copies and reconciliation.
+- `ExportEngine/AVFoundationVideoExporter.swift` — capture dates, location-tag filtering and video output.
 - `DomainModels/DJIPocketRecording.swift`, `MediaInspection/DJIPocketMetadataReader.swift`, and `InputColorTransformKit/InputTransformCatalog.swift` — original recording metadata and the supported Pocket model/mode pairs.
 - `AutoLUTFeatures/ManualLogProfileCatalog.swift`, `ManualLogProfilePicker.swift` in the same directory, and `AutoLUTFeatures/AppFeature.swift` — up to two manually applied profile IDs in device preferences and an in-memory search.
 - `PlatformClients/OriginalMediaImporter.swift` and `PhotoKitLivePhotoVideoLibrary.swift` — Photos read access and video selection.
